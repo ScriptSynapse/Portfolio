@@ -165,7 +165,55 @@ function Tunnel() {
   );
 }
 
+function FlightRecorder() {
+  // Latency trace (one point per probe cycle) with a gap where probes failed.
+  const before = [92, 94, 91, 93, 90, 86, 80, 70];
+  const after = [88, 92, 90, 93, 91, 92];
+  const pts = (ys: number[], x0: number) => ys.map((y, i) => `${x0 + i * 14},${y}`).join(" ");
+  const chain = ["LAPTOP", "WI-FI", "GATEWAY", "INTERNET", "DNS"];
+  return (
+    <g>
+      {/* connection chain: the path breaks after Wi-Fi */}
+      {chain.map((c, i) => (
+        <g key={c} transform={`translate(${46 + i * 78} 28)`}>
+          <rect x="-30" y="-10" width="60" height="20" rx="5" fill="var(--card)" stroke={i === 2 ? "var(--accent-3)" : "var(--accent)"} strokeOpacity={i === 2 ? 0.9 : 0.5} />
+          <text textAnchor="middle" y="3.5" fontFamily="var(--font-mono)" fontSize="8.5" fill={i === 2 ? "var(--accent-3)" : "var(--text-2)"}>
+            {c}
+          </text>
+          {i < chain.length - 1 && (
+            <line x1="30" y1="0" x2="48" y2="0" stroke={i === 1 ? "var(--accent-3)" : "var(--accent)"} strokeOpacity="0.6" strokeDasharray={i === 1 ? "2 3" : undefined} />
+          )}
+        </g>
+      ))}
+      {/* outage window */}
+      <rect x="168" y="52" width="84" height="64" fill="var(--accent-3)" fillOpacity="0.12" />
+      <line x1="168" y1="52" x2="168" y2="116" stroke="var(--accent-3)" strokeOpacity="0.6" strokeDasharray="3 3" />
+      <text x="210" y="64" textAnchor="middle" fontFamily="var(--font-mono)" fontSize="8.5" fill="var(--accent-3)">
+        INCIDENT
+      </text>
+      <polyline points={pts(before, 54)} fill="none" stroke="var(--accent)" strokeWidth="1.6" strokeLinejoin="round" />
+      <polyline points={pts(after, 256)} fill="none" stroke="var(--accent)" strokeWidth="1.6" strokeLinejoin="round" />
+      <circle cx="124" cy="86" r="3.2" fill="var(--accent-2)" className="ill-blip" />
+      <text x="124" y="104" textAnchor="middle" fontFamily="var(--font-mono)" fontSize="8" fill="var(--accent-2)">
+        earliest anomaly
+      </text>
+      {/* replay playhead */}
+      <g className="ill-travel" style={{ ["--travel" as string]: "290px", animationDuration: "6s" } as React.CSSProperties}>
+        <line x1="54" y1="50" x2="54" y2="118" stroke="var(--text-2)" strokeOpacity="0.55" />
+      </g>
+      <circle cx="356" cy="140" r="3.5" fill="var(--accent-3)" className="ill-blip" />
+      <text x="346" y="143.5" textAnchor="end" fontFamily="var(--font-mono)" fontSize="9" fill="var(--text-3)">
+        REC
+      </text>
+      <text x="30" y="143" fontFamily="var(--font-mono)" fontSize="10" fill="var(--text-3)">
+        probe · detect · reconstruct · replay
+      </text>
+    </g>
+  );
+}
+
 const motifs: Record<Project["icon"], () => React.ReactElement> = {
+  blackbox: FlightRecorder,
   honeypot: Radar,
   forensics: Fingerprint,
   malware: HexDump,

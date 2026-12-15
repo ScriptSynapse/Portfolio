@@ -71,7 +71,7 @@ export interface Project {
   categories: ProjectCategory[];
   /** Primary discipline shown on the card. */
   domain: string;
-  icon: "honeypot" | "forensics" | "malware" | "vault" | "vpn";
+  icon: "honeypot" | "forensics" | "malware" | "vault" | "vpn" | "blackbox";
   /** Only set when verified. */
   status?: ProjectStatus;
   technologies: string[];
@@ -165,4 +165,3 @@ export interface Achievement {
   image?: string;
   verificationUrl?: string;
 }
-

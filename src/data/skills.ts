@@ -18,8 +18,8 @@ export const arsenal: ArsenalCategory[] = [
     icon: "code",
     description: "Languages used across coursework and shipped projects.",
     items: [
-      { name: "Python", level: "PROFICIENT", usage: "Primary language for the honeypot, forensics platform, malware detector and VPN analyzer.", projects: ["honeywatch", "forge-x", "ai-malware-detector", "ipsec-vpn-analyzer"] },
-      { name: "JavaScript", level: "WORKING KNOWLEDGE", usage: "VaultX's client-side vault and crypto layer.", projects: ["vaultx"] },
+      { name: "Python", level: "PROFICIENT", usage: "Primary language for the honeypot, forensics platform, malware detector, VPN analyzer and Network Black Box.", projects: ["honeywatch", "forge-x", "ai-malware-detector", "ipsec-vpn-analyzer", "network-black-box"] },
+      { name: "JavaScript", level: "WORKING KNOWLEDGE", usage: "VaultX's client-side vault and crypto layer; the Network Black Box React dashboard.", projects: ["vaultx", "network-black-box"] },
       { name: "SQL", evidence: ["Coursework"], level: "PROFICIENT", usage: "Triggers, views, stored procedures and transactions in FORGE-X.", projects: ["forge-x"] },
       { name: "C++", evidence: ["Coursework"], level: "PROFICIENT", usage: "Object-oriented programming and data structures coursework." },
       { name: "C", evidence: ["Coursework"], usage: "Data structures and systems-level coursework." },
@@ -49,6 +49,7 @@ export const arsenal: ArsenalCategory[] = [
       { name: "Zeek", evidence: ["Internship"], level: "WORKING KNOWLEDGE", usage: "Network logs for identifying malicious domains and C2 activity." },
       { name: "Microsoft Sentinel", evidence: ["Listed skill"], usage: "Listed in tools & platforms on the resume." },
       { name: "Microsoft Defender", evidence: ["Listed skill"], usage: "Listed in tools & platforms on the resume." },
+      { name: "Incident detection & reconstruction", usage: "Rule-based outage detection with a 3-cycle confirmation rule, timelines and frame-by-frame replay.", projects: ["network-black-box"] },
       { name: "Windows Firewall", evidence: ["Internship"], usage: "Configured rules to enforce endpoint security during the internship." },
     ],
   },
@@ -86,6 +87,8 @@ export const arsenal: ArsenalCategory[] = [
       { name: "IPsec / IKE analysis", usage: "Extracting negotiation parameters and scoring VPN cryptographic configuration.", projects: ["ipsec-vpn-analyzer"] },
       { name: "SSH (Paramiko)", usage: "A fake SSH server with stateful shell emulation and credential capture.", projects: ["honeywatch"] },
       { name: "Scapy", usage: "Packet handling in the IPsec VPN Analyzer.", projects: ["ipsec-vpn-analyzer"] },
+      { name: "Network diagnostics (ICMP / TCP / DNS)", usage: "Parallel gateway, internet, TCP-connect and DNS probes every 5 s to locate the failing layer of an outage.", projects: ["network-black-box"] },
+      { name: "psutil / dnspython", usage: "Interface state and cache-bypassing DNS queries for the Network Black Box probes.", projects: ["network-black-box"] },
       { name: "ARP & network attack simulation", evidence: ["Internship"], usage: "ARP poisoning to demonstrate the risk of unencrypted traffic." },
     ],
   },
@@ -95,9 +98,11 @@ export const arsenal: ArsenalCategory[] = [
     icon: "layers",
     description: "Web frameworks, APIs and front-end tooling used to ship projects.",
     items: [
-      { name: "Flask", usage: "Web apps for FORGE-X and the malware detector.", projects: ["forge-x", "ai-malware-detector"] },
+      { name: "Flask", usage: "Web apps for FORGE-X and the malware detector; REST API for Network Black Box.", projects: ["forge-x", "ai-malware-detector", "network-black-box"] },
       { name: "FastAPI", usage: "Backend for the IPsec VPN Analyzer.", projects: ["ipsec-vpn-analyzer"] },
-      { name: "React", usage: "VPN analyzer dashboard and this portfolio.", projects: ["ipsec-vpn-analyzer"] },
+      { name: "React", usage: "VPN analyzer dashboard, the Network Black Box dashboard and this portfolio.", projects: ["ipsec-vpn-analyzer", "network-black-box"] },
+      { name: "Recharts", usage: "Live latency and packet-loss charts with incident shading in Network Black Box.", projects: ["network-black-box"] },
+      { name: "pytest", usage: "78-test suite plus an automated validation run for Network Black Box.", projects: ["network-black-box"] },
       { name: "aiohttp / WebSockets", usage: "Live API and event feed for HoneyWatch.", projects: ["honeywatch"] },
       { name: "Web Crypto API", usage: "AES-256-GCM and PBKDF2 in VaultX.", projects: ["vaultx"] },
       { name: "HTML & CSS", usage: "Hand-built interfaces for VaultX and FORGE-X.", projects: ["vaultx", "forge-x"] },
@@ -110,7 +115,7 @@ export const arsenal: ArsenalCategory[] = [
     description: "Relational design from schema to triggers.",
     items: [
       { name: "MySQL", usage: "33-table normalized schema with triggers, views and procedures.", projects: ["forge-x", "ai-malware-detector"] },
-      { name: "SQLite", usage: "Event store for HoneyWatch and storage for the VPN analyzer.", projects: ["honeywatch", "ipsec-vpn-analyzer"] },
+      { name: "SQLite", usage: "Event store for HoneyWatch, storage for the VPN analyzer and the Network Black Box recorder with 24 h retention.", projects: ["honeywatch", "ipsec-vpn-analyzer", "network-black-box"] },
     ],
   },
   {
@@ -120,7 +125,7 @@ export const arsenal: ArsenalCategory[] = [
     description: "Where the tools run and where the testing happens.",
     items: [
       { name: "Linux", evidence: ["Labs & deployments"], level: "PROFICIENT", usage: "Lab environments, sandboxed analysis workers and server deployments." },
-      { name: "Windows", evidence: ["Internship"], usage: "Penetration-testing target, firewall hardening and Docker Desktop development." },
+      { name: "Windows", evidence: ["Internship"], usage: "Penetration-testing target, firewall hardening, Docker Desktop development and the Network Black Box demo machine.", projects: ["network-black-box"] },
     ],
   },
   {

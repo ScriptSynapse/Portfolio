@@ -34,12 +34,15 @@ const TECH: { label: string; match: string[] }[] = [
   { label: "Web Crypto", match: ["Web Crypto API", "AES-256-GCM", "PBKDF2"] },
   { label: "Wireshark / Scapy", match: ["Wireshark", "Scapy"] },
   { label: "Docker", match: ["Docker"] },
+  { label: "Recharts", match: ["Recharts"] },
+  { label: "psutil / dnspython", match: ["psutil", "dnspython"] },
+  { label: "pytest", match: ["pytest"] },
 ];
 
 const DOMAINS: ProjectCategory[] = ["cybersecurity", "forensics", "ai-ml", "software"];
 
 const W = 1000;
-const H = 640;
+const H = 700;
 
 function usageFor(label: string): string | undefined {
   for (const cat of arsenal) {

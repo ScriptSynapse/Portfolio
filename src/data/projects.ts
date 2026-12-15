@@ -342,6 +342,80 @@ export const projects: Project[] = [
       ],
     },
   },
+  {
+    id: "network-black-box",
+    title: "Network Black Box — The Flight Recorder for Wi-Fi",
+    shortTitle: "Network Black Box",
+    tagline: "Records what happened before the Wi-Fi died — and replays it.",
+    description:
+      "An offline Wi-Fi monitoring and incident reconstruction tool. It probes the interface, gateway, internet and DNS every 5 seconds, detects outages and slowdowns, preserves the readings leading up to each failure, and rebuilds the incident as a chronological timeline with an inferred failing layer. Includes a live dashboard, frame-by-frame incident replay and reproducible outage simulations.",
+    categories: ["cybersecurity", "software"],
+    domain: "Network Monitoring",
+    icon: "blackbox",
+    status: "prototype",
+    technologies: ["Python", "Flask", "SQLite", "React", "Recharts", "JavaScript", "psutil", "dnspython", "pytest"],
+    githubUrl: "https://github.com/ScriptSynapse/network-black-box",
+    priority: 6,
+    problem:
+      "When Wi-Fi drops, the evidence disappears with it: by the time anyone looks, the connection is back and nobody can say whether the router, the ISP or DNS failed, or what the warning signs were.",
+    solution:
+      "A flight recorder that runs on one laptop, fully offline. It records network health continuously, pins the readings from before and after every incident, and reconstructs each failure as a timeline in which every line is labelled measured, inferred or simulated.",
+    implementation: [
+      "Monitor engine runs five probes in parallel every 5 seconds, each with a timeout: interface (psutil, SSID and signal via netsh on Windows), gateway ping, external ICMP latency and packet loss, TCP connect time to port 443, and a DNS query that bypasses the OS cache.",
+      "Rule-based detector uses the median of the last 3 cycles so normal Wi-Fi jitter does not raise alarms; an incident opens after 3 problem cycles and closes after 3 healthy ones, and can only escalate while open.",
+      "Likely failing layer is checked top-down (interface → gateway → external → DNS → degradation) and is always presented as an inference, not a physical root cause.",
+      "SQLite storage with retention: routine rows are pruned after 24 h, while rows from 2 minutes before to 1 minute after an incident are pinned and kept.",
+      "Real and simulated data run through separate pipelines, so a simulation can never open or close a real incident.",
+      "Flask REST API (status, measurements, events, incidents, timeline, replay, simulation) feeding a React + Recharts dashboard.",
+    ],
+    features: [
+      "Health cards for Wi-Fi, gateway, internet and DNS",
+      "Latency and packet-loss charts with incidents shaded",
+      "Reconstructed timeline: earliest anomaly, lead time, sequence, recovery",
+      "Incident replay from recorded frames, with a Laptop → Wi-Fi → Gateway → Internet → DNS chain",
+      "Seven seeded outage scenarios that never touch the real network",
+      "Validation script that writes a measured-results report",
+    ],
+    challenges: [
+      "Telling a real outage from ordinary Wi-Fi jitter — solved with median smoothing and a 3-cycle confirmation rule, at the cost of up to 15 s detection delay.",
+      "Keeping one outage as one incident: an open incident escalates (degradation → DNS → gateway) instead of spawning new ones.",
+      "Staying honest about cause: the tool only sees which probes failed, so the layer is labelled as inferred and the replay shows only what the detector knew at each moment.",
+    ],
+    results: [
+      "Validation run (30 Nov 2026): 27 checks passed, 0 failed, including 78 passing unit tests.",
+      "All 7 simulated scenarios detected the correct layer, never early and at most one detection window (15 s) late.",
+      "0 incidents raised from 120 cycles of simulated jitter.",
+      "Every API endpoint answered with HTTP 200, median under 6 ms; projected database size 28.4 MB per 24 h.",
+    ],
+    limitations: [
+      "Prototype built for a competition demo; runs locally on one machine with no live deployment.",
+      "Failing layer is inferred from probe results, not a measured root cause.",
+      "SSID and signal strength are read on Windows only.",
+    ],
+    architecture: {
+      caption: "One cycle every 5 seconds: probes → detector → recorder, then reconstruction on demand.",
+      nodes: [
+        { id: "net", label: "Network", detail: "The laptop's Wi-Fi interface, local gateway, an external host (1.1.1.1) and a DNS resolver.", x: 9, y: 18, kind: "external" },
+        { id: "monitor", label: "Monitor", detail: "Runs five probes in parallel every 5 s, each with a timeout.", x: 30, y: 18, kind: "service" },
+        { id: "sim", label: "Simulator", detail: "Seeded outage scenarios that generate fake readings (source = simulated) and never touch the network.", x: 9, y: 46, kind: "worker" },
+        { id: "detector", label: "Detector", detail: "Median-of-3 thresholds, 3-cycle open/close rule, top-down layer inference.", x: 47, y: 32, kind: "service" },
+        { id: "db", label: "SQLite", detail: "measurements, events and incidents tables; 24 h retention with incident windows pinned.", x: 64, y: 12, kind: "data" },
+        { id: "recon", label: "Timeline", detail: "Builds the timeline, earliest anomaly, recovery steps and replay frames.", x: 64, y: 48, kind: "worker" },
+        { id: "api", label: "Flask API", detail: "Status, measurements, events, incidents, timeline, replay and simulation endpoints.", x: 84, y: 24, kind: "service" },
+        { id: "ui", label: "Dashboard", detail: "Health cards, Recharts graphs, incident list, timeline and replay.", x: 84, y: 48, kind: "client" },
+      ],
+      edges: [
+        { from: "net", to: "monitor" },
+        { from: "monitor", to: "detector" },
+        { from: "sim", to: "detector", label: "simulated" },
+        { from: "detector", to: "db", label: "record" },
+        { from: "db", to: "recon" },
+        { from: "db", to: "api" },
+        { from: "recon", to: "api" },
+        { from: "api", to: "ui", label: "JSON" },
+      ],
+    },
+  },
 ];
 
 export const sortedProjects = [...projects].sort((a, b) => a.priority - b.priority);
